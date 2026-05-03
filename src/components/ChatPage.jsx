@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Analytics } from '../utils/analytics';
+import { GoogleGenerativeAI } from '@google/generative-ai';
 
-// ── Groq Config ─────────────────────────────────────────────────────────────
-const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
-const GROQ_MODEL   = 'llama-3.3-70b-versatile';
-const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+// ── Gemini Config ───────────────────────────────────────────────────────────
+const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const genAI = new GoogleGenerativeAI(GEMINI_API_KEY || '');
 
 const SYSTEM_PROMPT = `You are VoteMap AI, a neutral election-education assistant for Indian voters. 
 Your sole purpose is to educate citizens about the Indian election process.
@@ -107,7 +107,7 @@ export default function ChatPage() {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: 'Namaste! 🙏 I\'m VoteMap AI — your neutral guide to the Indian election process.\n\nAsk me anything about voter registration, EVMs, polling day, VVPAT, or your rights as a voter. I\'m powered by Groq\'s lightning-fast AI.\n\n**Note:** I explain processes only — never parties or political opinions.',
+      content: 'Namaste! 🙏 I\'m VoteMap AI — your neutral guide to the Indian election process.\n\nAsk me anything about voter registration, EVMs, polling day, VVPAT, or your rights as a voter. I\'m powered by Gemini 2.5 Flash.\n\n**Note:** I explain processes only — never parties or political opinions.',
     }
   ]);
   const [input, setInput]     = useState('');
@@ -136,37 +136,33 @@ export default function ChatPage() {
     setLoading(true);
 
     try {
-      // Build conversation history for context
-      const history = messages
-        .filter(m => !m.loading)
-        .map(m => ({ role: m.role, content: m.content }));
+      // Build conversation history for context mapped to Gemini's role format
+      // Ensure history starts with a user message to satisfy Gemini API requirements
+      const firstUserIdx = messages.findIndex(m => m.role === 'user');
+      const validHistory = firstUserIdx !== -1 ? messages.slice(firstUserIdx) : [];
 
-      const response = await fetch(GROQ_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${GROQ_API_KEY}`,
-        },
-        body: JSON.stringify({
-          model: GROQ_MODEL,
-          max_tokens: 1024,
+      const history = validHistory
+        .filter(m => !m.loading)
+        .map(m => ({ 
+          role: m.role === 'assistant' ? 'model' : 'user', 
+          parts: [{ text: m.content }] 
+        }));
+
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-2.5-flash',
+        systemInstruction: SYSTEM_PROMPT,
+        generationConfig: {
           temperature: 0.5,
-          messages: [
-            { role: 'system', content: SYSTEM_PROMPT },
-            ...history,
-            { role: 'user', content: userText },
-          ],
-        }),
+          maxOutputTokens: 1024,
+        }
       });
 
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        throw new Error(err.error?.message || `API error ${response.status}`);
-      }
+      const chat = model.startChat({
+        history: history,
+      });
 
-      const data = await response.json();
-      const reply = data.choices?.[0]?.message?.content
-        ?? 'I couldn\'t generate a response. Please try again.';
+      const result = await chat.sendMessage(userText);
+      const reply = result.response.text() || 'I couldn\'t generate a response. Please try again.';
 
       setMessages(prev => [
         ...prev.slice(0, -1),           // Remove loading bubble
@@ -222,7 +218,7 @@ export default function ChatPage() {
               transition: 'all 0.3s',
             }} />
             <p style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>
-              {loading ? 'Thinking…' : 'Powered by Groq · Llama 3.3 70B · Politically neutral'}
+              {loading ? 'Thinking…' : 'Powered by Gemini · 2.5 Flash · Politically neutral'}
             </p>
           </div>
         </div>
