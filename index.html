@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+
+  <!-- SEO -->
+  <title>VoteMap — Civic Noir | India's Election Education Platform</title>
+  <meta name="description"
+    content="VoteMap is India's cinematic civic-education platform. Learn every step of the voting process — from registration to counting — with AI guidance, EVM simulation, and interactive journey maps." />
+  <meta name="keywords"
+    content="India election, voter registration, EVM, VVPAT, electoral roll, ECI, SVEEP, civic education, voting guide" />
+  <meta name="author" content="VoteMap" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VoteMap — Civic Noir | India's Election Education Platform" />
+  <meta property="og:description"
+    content="Cinematic civic education for Indian voters. Explore 8 stages of democracy, chat with an AI guide, and simulate the EVM." />
+  <meta property="og:image" content="/og-image.png" />
+  <meta property="og:url" content="https://votemap.in" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VoteMap — Civic Noir" />
+  <meta name="twitter:description" content="India's cinematic civic-education platform for every voter." />
+
+  <!-- Theme / PWA -->
+  <meta name="theme-color" content="#080B10" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VoteMap" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+  <!-- Google Fonts — preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Google Analytics 4 (async) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VOTEMAP2025"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-VOTEMAP2025', {
+      page_title: 'VoteMap Civic Noir',
+      send_page_view: true
+    });
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "VoteMap",
+      "description": "India's cinematic civic education platform for voters",
+      "applicationCategory": "EducationApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0" }
+    }
+    </script>
+</head>
+
+<body>
+  <!-- Skip navigation for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

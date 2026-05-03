@@ -1,0 +1,5 @@
+.git
+.gitignore
+node_modules/
+dist/
+# we want .env to be uploaded so it's not here

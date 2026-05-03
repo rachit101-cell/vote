@@ -1,0 +1,15 @@
+{
+  "name": "VoteMap — Civic Noir",
+  "short_name": "VoteMap",
+  "description": "India's cinematic civic education platform for every voter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "orientation": "portrait-primary",
+  "categories": ["education", "government"],
+  "lang": "en-IN",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
