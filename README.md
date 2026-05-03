@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Framer Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?style=for-the-badge&logo=framer&logoColor=white)](https://www.framer.com/motion)
-[![Groq AI](https://img.shields.io/badge/Groq_AI-Llama_3.3_70B-F97316?style=for-the-badge)](https://groq.com)
+[![Gemini AI](https://img.shields.io/badge/Gemini_AI-Gemini_2.5_Flash-8E75B2?style=for-the-badge)](https://aistudio.google.com/)
 [![ECI](https://img.shields.io/badge/ECI-Official_Sources-FF9933?style=for-the-badge)](https://www.eci.gov.in)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
@@ -87,10 +87,10 @@ Each node includes **failure scenarios with official fixes** — a unique featur
 
 ---
 
-### 🤖 3. AI Election Guide (Groq-Powered)
-An always-available **AI chatbot powered by Groq's ultra-fast inference engine** running **Llama 3.3 70B** — answering any question about Indian elections in natural language. From "Can I vote with only my Aadhaar card?" to "What is the Model Code of Conduct?" — with strict system-prompt guardrails enforcing complete political neutrality.
+### 🤖 3. AI Election Guide (Gemini-Powered)
+An always-available **AI chatbot powered by Google Gemini** running **Gemini 2.5 Flash** — answering any question about Indian elections in natural language. From "Can I vote with only my Aadhaar card?" to "What is the Model Code of Conduct?" — with strict system-prompt guardrails enforcing complete political neutrality.
 
-> **Technical:** Groq REST API (OpenAI-compatible), conversation history context, live status indicator (green = ready, gold = thinking), 8 suggested starter questions, clear chat functionality. API key secured via Vite `.env` — never exposed in source code.
+> **Technical:** Google Generative AI SDK, conversation history context, live status indicator (green = ready, gold = thinking), 8 suggested starter questions, clear chat functionality. API key secured via Vite `.env` — never exposed in source code.
 
 ---
 
@@ -241,10 +241,10 @@ Create a `.env` file in the project root:
 
 ```bash
 # .env  (never commit this file — it's in .gitignore)
-VITE_GROQ_API_KEY=your_groq_api_key_here
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-Get a free Groq API key at **[console.groq.com](https://console.groq.com)** → API Keys → Create.
+Get a free Gemini API key at **[aistudio.google.com](https://aistudio.google.com/)** → Get API Key.
 
 ```bash
 # Start the development server
@@ -290,7 +290,7 @@ graph TD
     G -.-> X[data/quiz.js]
     I -.-> W[data/myths.js]
     
-    F --> V[Groq API / Llama 3.3]
+    F --> V[Gemini API / 2.5 Flash]
     
     A --> U[ErrorBoundary]
     A --> T[utils/analytics.js]
@@ -393,7 +393,7 @@ VoteMap directly supports the **Election Commission of India's SVEEP programme**
 | **Framework** | React 19 |
 | **Build Tool** | Vite 8 |
 | **Animation** | Framer Motion 12, GSAP 3 |
-| **AI** | Groq API · Llama 3.3 70B Versatile |
+| **AI** | Gemini API · 2.5 Flash |
 | **Icons** | Lucide React |
 | **Confetti** | canvas-confetti |
 | **Testing** | Vitest 3, Testing Library, jsdom |
