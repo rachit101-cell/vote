@@ -10,7 +10,7 @@ const LERP_FACTOR = 0.08;
 // Generate URLs directly referencing the public folder instead of bundling them
 const totalFrames = 192;
 const frameUrls = Array.from({ length: totalFrames }, (_, i) =>
-  `/Hero animation/${String(i + 1).padStart(5, '0')}.png`
+  `/Hero animation/${String(i + 1).padStart(5, '0')}.webp`
 );
 
 const TABS = Object.freeze([

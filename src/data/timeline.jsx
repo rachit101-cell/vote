@@ -1,11 +1,11 @@
-import { CalendarClock, Fingerprint, BarChart3 } from 'lucide-react';
-
-/** 3-phase election timeline — Before / During / After. */
+/** 3-phase election timeline — Before / During / After.
+ *  Icons are emoji strings (not JSX) so this file is importable in test envs.
+ */
 export const TIMELINE = Object.freeze([
   Object.freeze({
     phase: 'before',
     phaseLabel: 'Before Election',
-    icon: <CalendarClock size={16} />,
+    icon: '📅',
     color: '#63B3ED',
     glow: 'blue',
     events: Object.freeze([
@@ -62,7 +62,7 @@ export const TIMELINE = Object.freeze([
   Object.freeze({
     phase: 'during',
     phaseLabel: 'Polling Day',
-    icon: <Fingerprint size={16} />,
+    icon: '🖐️',
     color: '#68D391',
     glow: 'green',
     events: Object.freeze([
@@ -103,7 +103,7 @@ export const TIMELINE = Object.freeze([
   Object.freeze({
     phase: 'after',
     phaseLabel: 'After Election',
-    icon: <BarChart3 size={16} />,
+    icon: '📊',
     color: '#F6AD55',
     glow: 'gold',
     events: Object.freeze([
@@ -128,7 +128,7 @@ export const TIMELINE = Object.freeze([
         title: 'Result Declaration',
         when: 'Counting day',
         description: 'Returning Officer declares winning candidate and issues Certificate of Election.',
-        detail: 'Losing candidates\' deposits are forfeited if they fail to secure 1/6th of valid votes polled.',
+        detail: "Losing candidates' deposits are forfeited if they fail to secure 1/6th of valid votes polled.",
         icon: '📜',
       }),
       Object.freeze({

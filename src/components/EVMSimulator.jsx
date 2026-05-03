@@ -1,6 +1,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Analytics } from '../utils/analytics';
+import { hexToRgba } from '../utils/helpers';
 
 const CANDIDATES = Object.freeze([
   { id: 'A', name: 'Candidate A', symbol: '🌿', color: '#68D391' },
@@ -125,12 +126,7 @@ export default function EVMSimulator({ showToast }) {
     setShowVVPAT(false); setBeeping(false); setDone(false);
   };
 
-  const hexToRgba = (hex, alpha) => {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `rgba(${r},${g},${b},${alpha})`;
-  };
+  // hexToRgba imported from utils/helpers
 
   return (
     <div style={{ position: 'relative', width: '100%', minHeight: '100vh', overflow: 'hidden' }}>
@@ -140,7 +136,7 @@ export default function EVMSimulator({ showToast }) {
         transition={{ duration: beeping ? 0.1 : 0.8, ease: "easeOut" }}
         style={{
           position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', zIndex: 0,
-          backgroundImage: "url('/EVM%20Sim%20Background.jpeg')",
+        backgroundImage: "url('/EVM%20Sim%20Background.webp')",
           backgroundSize: 'cover', backgroundPosition: 'center', pointerEvents: 'none'
         }}
       />

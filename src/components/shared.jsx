@@ -72,7 +72,7 @@ export function Header({ currentTab, setCurrentTab }) {
               style={{
                 display: 'flex', alignItems: 'center', gap: '6px',
                 padding: isTablet ? '8px 10px' : '6px 14px',
-                borderRadius: '10px', border: 'none', cursor: 'pointer',
+                borderRadius: '10px', cursor: 'pointer',
                 background: active ? 'rgba(99,179,237,0.10)' : 'transparent',
                 border: active ? '1px solid rgba(99,179,237,0.18)' : '1px solid transparent',
                 color: active ? '#F0F6FC' : 'rgba(139,148,158,0.75)',
@@ -112,6 +112,9 @@ export function Header({ currentTab, setCurrentTab }) {
           <div style={{ position: 'relative' }}>
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
+              aria-label="More pages"
+              aria-expanded={dropdownOpen}
+              aria-haspopup="true"
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 padding: '8px 10px', borderRadius: '10px', border: 'none', cursor: 'pointer',

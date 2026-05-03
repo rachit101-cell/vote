@@ -316,6 +316,9 @@ export default function ChecklistPage({ checklistItems, toggleChecklist }) {
                   <motion.button
                     key={item.id}
                     onClick={() => handleToggle(item.id)}
+                    role="checkbox"
+                    aria-checked={item.done}
+                    aria-label={item.label}
                     whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.05)' }}
                     whileTap={{ scale: 0.98 }}
                     style={{

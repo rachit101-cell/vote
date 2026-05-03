@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { NODES } from '../data/nodes';
 import { Analytics } from '../utils/analytics';
+import { hexToRgba } from '../utils/helpers';
 
 const NODE_COLORS = [
   '#63B3ED', // 1. Eligibility (blue)
@@ -24,12 +25,7 @@ const TIME_GAPS = [
   "⏱ Count day" // 7->8
 ];
 
-const hexToRgba = (hex, alpha) => {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
-};
+// hexToRgba imported from utils/helpers
 
 function SnakePath({ isMobile, completedCount }) {
   const height = isMobile ? 1400 : 1700;
@@ -142,7 +138,7 @@ function StagePanel({ node, index, color, onClose, onComplete, isCompleted, isMo
       )}
       
       {!isMobile && (
-        <button onClick={onClose} style={{
+        <button onClick={onClose} aria-label="Close panel" style={{
           position: 'absolute', top: '12px', right: '12px',
           width: '28px', height: '28px', borderRadius: '50%',
           background: 'rgba(255,255,255,0.06)', border: 'none', cursor: 'pointer',
@@ -213,12 +209,16 @@ function StagePanel({ node, index, color, onClose, onComplete, isCompleted, isMo
         {isCompleted ? '✓ Completed' : 'Mark Complete'}
       </button>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '12px', fontSize: '0.78rem', color: color, opacity: 0.7, cursor: 'pointer' }}
-        onMouseOver={e => e.currentTarget.style.opacity = 1} onMouseOut={e => e.currentTarget.style.opacity = 0.7}
-        onClick={() => window.open(node.officialLink, '_blank')}
+      <a
+        href={node.officialLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Official source for ${node.title}`}
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', marginTop: '12px', fontSize: '0.78rem', color: color, opacity: 0.7, textDecoration: 'none' }}
+        onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.7'}
       >
         🔗 Official Source →
-      </div>
+      </a>
     </div>
   );
 
@@ -405,7 +405,7 @@ export default function JourneyPage({ completedNodes, setCompletedNodes, showToa
         width: '100vw',
         height: '100vh',
         zIndex: 0,
-        backgroundImage: "url('/Journey%20Background.jpeg')",
+        backgroundImage: "url('/Journey%20Background.webp')",
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         filter: 'blur(16px) brightness(0.4) saturate(1.2)',

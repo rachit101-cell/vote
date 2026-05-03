@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { trackEvent, Analytics } from '../utils/analytics';
+import { trackEvent, trackPageView, Analytics } from '../utils/analytics';
 
 describe('analytics utility', () => {
   beforeEach(() => {
@@ -20,6 +20,14 @@ describe('analytics utility', () => {
     window.gtag = vi.fn();
     Analytics.tabChange('quiz');
     expect(window.gtag).toHaveBeenCalledWith('event', 'tab_change', expect.objectContaining({ tab: 'quiz' }));
+  });
+
+  it('Analytics.tabChange also fires page_view event', () => {
+    window.gtag = vi.fn();
+    Analytics.tabChange('timeline');
+    const calls = window.gtag.mock.calls;
+    const pageViewCall = calls.find(c => c[1] === 'page_view');
+    expect(pageViewCall).toBeTruthy();
   });
 
   it('Analytics.mythBusted fires myth_busted event', () => {
@@ -44,6 +52,46 @@ describe('analytics utility', () => {
     window.gtag = vi.fn();
     Analytics.chatMessageSent(42);
     expect(window.gtag).toHaveBeenCalledWith('event', 'chat_message_sent', expect.objectContaining({ message_length: 42 }));
+  });
+
+  it('Analytics.evmVoted fires evm_voted event', () => {
+    window.gtag = vi.fn();
+    Analytics.evmVoted();
+    expect(window.gtag).toHaveBeenCalledWith('event', 'evm_voted', expect.objectContaining({ app: 'votemap' }));
+  });
+
+  it('Analytics.checklistUpdated fires with readiness_pct', () => {
+    window.gtag = vi.fn();
+    Analytics.checklistUpdated(75);
+    expect(window.gtag).toHaveBeenCalledWith('event', 'checklist_updated', expect.objectContaining({ readiness_pct: 75 }));
+  });
+
+  it('Analytics.timelineViewed fires with phase', () => {
+    window.gtag = vi.fn();
+    Analytics.timelineViewed('during');
+    expect(window.gtag).toHaveBeenCalledWith('event', 'timeline_viewed', expect.objectContaining({ phase: 'during' }));
+  });
+
+  it('trackPageView fires page_view with page_title', () => {
+    window.gtag = vi.fn();
+    trackPageView('quiz', 'VoteMap — Quiz');
+    expect(window.gtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({
+      page_title: 'VoteMap — Quiz',
+      app: 'votemap',
+    }));
+  });
+
+  it('trackPageView auto-generates title from tab name when not provided', () => {
+    window.gtag = vi.fn();
+    trackPageView('journey');
+    expect(window.gtag).toHaveBeenCalledWith('event', 'page_view', expect.objectContaining({
+      page_title: 'VoteMap — Journey',
+    }));
+  });
+
+  it('trackPageView is a no-op when gtag unavailable', () => {
+    delete window.gtag;
+    expect(() => trackPageView('home')).not.toThrow();
   });
 
   it('Analytics object is frozen', () => {

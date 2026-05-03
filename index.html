@@ -21,11 +21,14 @@
     content="Cinematic civic education for Indian voters. Explore 8 stages of democracy, chat with an AI guide, and simulate the EVM." />
   <meta property="og:image" content="/og-image.png" />
   <meta property="og:url" content="https://votemap.in" />
+  <meta property="og:site_name" content="VoteMap" />
+  <meta property="og:locale" content="en_IN" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="VoteMap — Civic Noir" />
   <meta name="twitter:description" content="India's cinematic civic-education platform for every voter." />
+  <meta name="twitter:image" content="/og-image.png" />
 
   <!-- Theme / PWA -->
   <meta name="theme-color" content="#080B10" />
@@ -38,12 +41,19 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-  <!-- Google Fonts — preconnect -->
+  <!-- Resource hints — faster external connections -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+  <link rel="dns-prefetch" href="https://api.groq.com" />
+
+  <!-- Google Fonts -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;900&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet" />
+
+  <!-- Preload critical background images (LCP candidates) -->
+  <link rel="preload" as="image" href="/Hero%20animation/frame_001.webp" fetchpriority="high" />
 
   <!-- Google Analytics 4 (async) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VOTEMAP2025"></script>
@@ -53,22 +63,69 @@
     gtag('js', new Date());
     gtag('config', 'G-VOTEMAP2025', {
       page_title: 'VoteMap Civic Noir',
-      send_page_view: true
+      send_page_view: true,
+      anonymize_ip: true,
+      cookie_flags: 'SameSite=None;Secure',
     });
   </script>
 
-  <!-- Structured Data -->
+  <!-- Structured Data — WebApplication -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "VoteMap",
-      "description": "India's cinematic civic education platform for voters",
+      "url": "https://votemap.in",
+      "description": "India's cinematic civic education platform for voters. AI-powered guide to the Indian election process.",
       "applicationCategory": "EducationApplication",
       "operatingSystem": "Web",
-      "offers": { "@type": "Offer", "price": "0" }
+      "inLanguage": "en-IN",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Indian Voters"
+      },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "creator": {
+        "@type": "Organization",
+        "name": "VoteMap",
+        "url": "https://votemap.in"
+      }
     }
-    </script>
+  </script>
+
+  <!-- Structured Data — FAQPage for SEO -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I register to vote in India?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Submit Form 6 online at voters.eci.gov.in or at your nearest Electoral Registration Officer. You must be 18+ and an Indian citizen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does an EVM work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An Electronic Voting Machine (EVM) is a stand-alone, air-gapped device. Press the blue button next to your candidate; a beep confirms your vote. The VVPAT slip appears for 7 seconds for verification."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is NOTA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NOTA (None Of The Above) is a legitimate voting option. It is counted separately and cannot be transferred to any candidate."
+          }
+        }
+      ]
+    }
+  </script>
 </head>
 
 <body>

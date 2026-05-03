@@ -25,16 +25,23 @@ function HingedGlassCard({ myth, index, reduced }) {
       initial={reduced ? false : { opacity: 0, y: 50 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.1, duration: 0.8, ease: 'easeOut' }}
+      role="button"
+      tabIndex={0}
+      aria-pressed={isOpen}
+      aria-label={`Myth: ${myth.myth}. Click to reveal the fact.`}
       style={{
         perspective: '1500px',
         height: '340px',
         width: '100%',
         position: 'relative',
         transformStyle: 'preserve-3d',
+        cursor: 'pointer',
+        outline: 'none',
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={handleToggle}
+      onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleToggle()}
     >
       {/* The Back Layer (FACT) - Stays perfectly flat */}
       <div style={{
@@ -56,13 +63,14 @@ function HingedGlassCard({ myth, index, reduced }) {
             {myth.fact}
           </p>
           <a
-            href={myth.officialLink}
+            href={myth.source}
             target="_blank"
             rel="noopener noreferrer"
             onClick={e => e.stopPropagation()}
             style={{ fontSize: '0.85rem', color: '#6ee7b7', textDecoration: 'none', fontWeight: 600 }}
+            aria-label={`Official source: ${myth.sourceLabel}`}
           >
-            Official Source ↗
+            {myth.sourceLabel} ↗
           </a>
         </motion.div>
       </div>
@@ -106,8 +114,9 @@ export default function MythBusterPage() {
       {/* 1. Global Image Background (Outside scrolling container so it never scrolls) */}
       <div style={{ position: 'fixed', inset: 0, zIndex: 0, background: '#000', pointerEvents: 'none' }}>
         <img
-          src="/Myths%20Background.jpeg"
-          alt="Cinematic Space"
+          src="/Myths%20Background.webp"
+          alt=""
+          aria-hidden="true"
           style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.5, filter: 'blur(8px)', transform: 'scale(1.05)' }} />
         {/* Vignette Overlay */}
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.85) 100%)' }} />

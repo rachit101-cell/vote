@@ -23,7 +23,7 @@ export default function TimelinePage() {
       >
         {/* 2. The Background Image */}
         <img 
-          src="/Timeline_Background.jpeg" 
+          src="/Timeline_Background.webp" 
           alt="Timeline Cinematic Background" 
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 1 }}
         />
@@ -159,7 +159,7 @@ export default function TimelinePage() {
                 <div 
                   style={{ 
                     position: 'absolute', inset: 0, zIndex: 0, 
-                    backgroundImage: 'url(/Flashcard_timeline_Background.jpeg)', 
+                    backgroundImage: 'url(/Flashcard_timeline_Background.webp)', 
                     backgroundSize: 'cover', backgroundPosition: 'center', 
                     opacity: 0.4, filter: 'blur(2px)', transform: 'scale(1.05)',
                     willChange: 'transform'

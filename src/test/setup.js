@@ -1,5 +1,10 @@
 // Vitest setup — polyfills for jsdom environment
 import '@testing-library/jest-dom';
+import React from 'react';
+
+// Ensure React is globally available for components that rely on the
+// automatic JSX runtime (some esbuild configs fall back to React.createElement)
+globalThis.React = React;
 
 // Silence CSS import errors in test env
 Object.defineProperty(window, 'matchMedia', {
@@ -24,3 +29,11 @@ global.AudioContext = class {
   get currentTime() { return 0; }
 };
 global.webkitAudioContext = global.AudioContext;
+
+// IntersectionObserver stub (used by framer-motion internally)
+global.IntersectionObserver = class {
+  constructor() {}
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

@@ -270,18 +270,88 @@ npm run test:coverage     # Coverage report
 
 ---
 
+## 🏗️ Architecture Diagrams
+
+### High-Level Component Architecture
+
+```mermaid
+graph TD
+    A[App.jsx / Root] --> B[landing/FrameCanvas]
+    A --> C[JourneyPage]
+    A --> D[TimelinePage]
+    A --> E[EVMSimulator]
+    A --> F[ChatPage]
+    A --> G[QuizPage]
+    A --> H[ChecklistPage]
+    A --> I[MythBusterPage]
+    
+    C -.-> Z[data/nodes.js]
+    D -.-> Y[data/timeline.jsx]
+    G -.-> X[data/quiz.js]
+    I -.-> W[data/myths.js]
+    
+    F --> V[Groq API / Llama 3.3]
+    
+    A --> U[ErrorBoundary]
+    A --> T[utils/analytics.js]
+    A --> S[utils/helpers.js]
+```
+
+### State Management & Navigation Flow
+
+```mermaid
+stateDiagram-v2
+    [*] --> LandingHero
+    LandingHero --> ContentTabs : Scroll > 1500px
+    
+    state ContentTabs {
+        [*] --> Journey
+        Journey --> Timeline : Tab Click
+        Timeline --> EVM : Tab Click
+        EVM --> Chat : Floating AI Button
+        Chat --> Myths : Tab Click
+        Myths --> Checklist : Tab Click
+        Checklist --> Quiz : Tab Click
+    }
+```
+
+---
+
+## 🤝 Contribution Guide
+
+We welcome contributions to make VoteMap even better! To maintain our production-grade standards, please adhere to the following guidelines:
+
+### Branching Strategy
+- `main` is always production-ready.
+- Create feature branches off `main` (e.g., `feat/add-new-quiz-level` or `fix/evm-button-contrast`).
+
+### Code Quality Standards
+1. **Testing**: All new utility functions must have 100% unit test coverage in `src/test/`. Any new component must have basic rendering and interaction tests. We use Vitest and Testing Library.
+2. **Accessibility (a11y)**: Every interactive element must be keyboard navigable (`tabIndex={0}`, `onKeyDown`). Use correct ARIA roles (`role="button"`, `aria-expanded`, `aria-label`).
+3. **Immutability**: All static configuration and data (e.g., in `src/data/`) must be wrapped in `Object.freeze()` to prevent runtime mutations.
+4. **Performance**: Heavy assets should be lazy-loaded. Use `memo()` for complex SVGs or lists. Images should use modern formats (`.webp`).
+5. **Neutrality**: No political bias. Every fact must cite an official ECI/Gov source.
+
+### Pull Request Process
+1. Ensure `npm test` passes completely (we now have 80+ tests!).
+2. Ensure `npm run build` succeeds without warnings.
+3. Provide a clear description of the problem solved and link any relevant issues.
+
+---
+
 ## 📊 Performance & Quality
 
 | Metric | Target | Achieved |
 |---|---|---|
 | **First Contentful Paint** | < 1.5s | ✅ (lazy-loaded pages) |
-| **Accessibility** | WCAG 2.1 AA | ✅ (`focus-visible`, `aria-*`, `role="alert"`) |
+| **Accessibility** | WCAG 2.1 AA | ✅ (`focus-visible`, `aria-*`, `role="alert"`, keyboard nav) |
 | **Mobile Responsiveness** | 320px–2560px | ✅ (tested across viewports) |
 | **Reduced Motion** | Respected | ✅ (`useReducedMotion` hook on all animations) |
 | **Political Neutrality** | 100% | ✅ (zero party/candidate content) |
 | **Source Accuracy** | ECI-verified | ✅ (all facts cite official ECI URLs) |
-| **Test Coverage** | Core data + analytics | ✅ (Vitest + Testing Library) |
+| **Test Coverage** | 80+ assertions | ✅ (Vitest + Testing Library for components & utilities) |
 | **PWA Ready** | Yes | ✅ (`manifest.json`, `theme-color`, service worker ready) |
+| **Security** | OWASP principles | ✅ (XSS sanitization on inputs, strict environment variable handling) |
 
 ---
 

@@ -297,7 +297,7 @@ function Flashcard({ q, index, currentIndex, onAnswer, onSwipe }) {
       transition={{ type: 'spring', stiffness: 400, damping: 28 }}
     >
       <img 
-        src="/Flashcards_quiz_Background.jpeg" 
+        src="/Flashcards_quiz_Background.webp" 
         alt=""
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35, zIndex: 0, pointerEvents: 'none' }} 
       />
@@ -396,7 +396,7 @@ export default function QuizPage({ showToast }) {
       >
         {/* 2. Blurred Image - Blur reduced to 2px for minimal softness */}
         <img 
-          src="/Quiz%20Background.jpeg" 
+          src="/Quiz%20Background.webp" 
           alt="" 
           style={{ position: 'absolute', inset: -10, width: 'calc(100% + 20px)', height: 'calc(100% + 20px)', objectFit: 'cover', opacity: 0.7, filter: 'blur(2px)' }}
         />
