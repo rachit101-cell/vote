@@ -228,8 +228,8 @@ Design language: **Spatial computing + glassmorphism + cinematic depth** — ins
 
 ```bash
 # Clone the repository
-git clone https://github.com/rachit101-cell/vote-map.git
-cd vote-map
+git clone https://github.com/rachit101-cell/vote.git
+cd vote
 
 # Install dependencies
 npm install
@@ -352,6 +352,6 @@ MIT License — Free to use, fork, and build upon. If you use VoteMap for civic 
 
 *VoteMap — Because an informed voter is democracy's strongest pillar.*
 
-[🌐 Live Demo](https://votemap.in) &nbsp;|&nbsp; [📦 GitHub](https://github.com/rachit101-cell/vote-map) &nbsp;|&nbsp; [🐛 Report Issue](https://github.com/rachit101-cell/vote-map/issues)
+[🌐 Live Demo](https://votemap.in) &nbsp;|&nbsp; [📦 GitHub](https://github.com/rachit101-cell/vote) &nbsp;|&nbsp; [🐛 Report Issue](https://github.com/rachit101-cell/vote/issues)
 
 </div>
